@@ -47,8 +47,10 @@ jobs:
 
           metered = float(data["metered_cost"])
           billed = float(data["billed_cost"])
-          print(f"metered_cost={metered}")
-          print(f"billed_cost={billed}")
+          import os
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"metered_cost={metered}\n")
+              out.write(f"billed_cost={billed}\n")
           print(f"Month-to-date metered: ${metered:.2f}  (billed: ${billed:.2f} after $30 credit)")
           EOF
 
